@@ -20,14 +20,14 @@ def speed_from_orbit_perimeter(orbit_perimeter: float, time: float):
 def time_from_orbit_perimeter(orbit_perimeter: float, speed: float):
     ans = orbit_perimeter / speed
     return {"time": ans}
-def fuel_calculation(distance: float, fuel_efficency: float):
-    ans = distance / fuel_efficency
+def fuel_calculation(distance: float, fuel_efficiency: float):
+    ans = distance / fuel_efficiency
     return {"fuel": ans}
-def fuel_efficency_from_distance_and_fuel(distance: float, fuel: float):
+def fuel_efficiency_from_distance_and_fuel(distance: float, fuel: float):
     ans = distance / fuel
-    return {"fuel_efficency": ans}
-def distance_from_fuel_and_fuel_efficency(fuel: float, fuel_efficency: float):
-    ans = fuel * fuel_efficency
+    return {"fuel_efficiency": ans}
+def distance_from_fuel_and_fuel_efficiency(fuel: float, fuel_efficiency: float):
+    ans = fuel * fuel_efficiency
     return {"distance": ans}
 def ideal_rocket_equation(isp: float, initial_mass: float, final_mass: float):
     delta_v = isp * 9.81 * math.log(initial_mass / final_mass)
@@ -59,7 +59,7 @@ def fall_simulation_advanced(height, cross_sectional_area, drag_coefficient, phi
     ui.link('back to rocket stuff', '/rocket_stuff')
     ui.link('Back to home', '/')
 def rocket_maximum_height_advanced(scale_height, phi, drag_coefficient, cross_sectional_area, fuel, burn_rate, thrust, gravity, time_step, dry_mass):
-    elasped_time=0
+    elapsed_time=0
     rocket_velocity=0
     current_mass=dry_mass+fuel
     current_height=0
@@ -73,7 +73,7 @@ def rocket_maximum_height_advanced(scale_height, phi, drag_coefficient, cross_se
         phi_2=phi*math.exp((-1*current_height)/scale_height) 
         rocket_velocity+=acceleration*dt
         fuel-=burn_rate*dt
-        elasped_time+=dt
+        elapsed_time+=dt
     current_mass=dry_mass
     while rocket_velocity > 0:
         air_resistance=0.5*phi_2*(rocket_velocity**2)*drag_coefficient*cross_sectional_area
@@ -81,9 +81,9 @@ def rocket_maximum_height_advanced(scale_height, phi, drag_coefficient, cross_se
         current_height+=rocket_velocity*time_step
         phi_2=phi*math.exp((-1*current_height)/scale_height)
         rocket_velocity+=acceleration*time_step
-        elasped_time+=time_step
+        elapsed_time+=time_step
     ui.label(f"The maximum height of the rocket is {current_height}")
-    ui.label(f"The time taken to reach the maximum height is {elasped_time}")
+    ui.label(f"The time taken to reach the maximum height is {elapsed_time}")
     ui.link('back to rocket stuff', '/rocket_stuff')
     ui.link('Back to home', '/')
 pi=3.14159265358979
@@ -95,18 +95,18 @@ def home_page():
     ui.colors(primary='#8B5CF6', accent='#C084FC')
     ui.label('Astronomical Calculator')
     ui.label("Basic section;")
-    ui.button('Satellites', on_click=lambda: ui.navigate.to('/satelites'))
-    ui.button("Fuel efficency", on_click=lambda: ui.navigate.to('/fuel_efficency'))
+    ui.button('Satellites', on_click=lambda: ui.navigate.to('/satellites'))
+    ui.button("Fuel efficiency", on_click=lambda: ui.navigate.to('/fuel_efficiency'))
     ui.label("")
     ui.label("Advanced section;")
-    ui.button("Satelites advanced (coming soon)", on_click=lambda: ui.notify("I said coming soon"))
+    ui.button("satellites advanced (coming soon)", on_click=lambda: ui.notify("I said coming soon"))
     ui.button("Rocket stuff (like fall time and maximum height simulations, ideal rocket equation and more)", on_click=lambda: ui.navigate.to('rocket_stuff'))
     ui.label("")
     ui.label("Calculus section;" )
     ui.button("Basic calculus", on_click=lambda: ui.navigate.to('/basic_calculus'))
     ui.button("Calculus Uses (coming soon)", on_click=lambda: ui.notify("I said coming soon"))
     ui.link("You can also find info on this calculator using this button", '/info')
-@ui.page('/satelites')
+@ui.page('/satellites')
 def satellite_page():
     ui.colors(primary='#8B5CF6', accent='#C084FC')
     ui.label("What do you wish to calculate among:")
@@ -124,7 +124,7 @@ def satellite_height_page():
 def calculate_and_display_height(orbit_perimeter):
     result = calculate_height(orbit_perimeter)
     ui.label(f"The height of your satellite is {result['height']} meters above sea level")
-    ui.link('Back to Satellites', '/satelites')
+    ui.link('Back to Satellites', '/satellites')
     ui.link('Back to home', '/')
 @ui.page('/satellite-orbit-perimeter')
 def satellite_orbit_perimeter_page():
@@ -135,7 +135,7 @@ def satellite_orbit_perimeter_page():
 def calculate_and_display_orbit_perimeter(height):
     result = orbit_perimeter_from_height(height)
     ui.label(f"The orbit perimeter of your satellite is {result['orbit_perimeter']} meters")
-    ui.link('Back to Satellites', '/satelites')
+    ui.link('Back to Satellites', '/satellites')
     ui.link('Back to home', '/')
 @ui.page('/satellite-speed')
 def satellite_speed_page():
@@ -147,7 +147,7 @@ def satellite_speed_page():
 def calculate_and_display_speed(orbit_perimeter, time):
     result = speed_from_orbit_perimeter(orbit_perimeter, time)
     ui.label(f"The speed of your satellite is {result['speed']} meters per second")
-    ui.link('Back to Satellites', '/satelites')
+    ui.link('Back to Satellites', '/satellites')
     ui.link('Back to home', '/')
 @ui.page('/satellite-time')
 def satellite_time_page():
@@ -159,48 +159,48 @@ def satellite_time_page():
 def calculate_and_display_time(orbit_perimeter, speed):
     result = time_from_orbit_perimeter(orbit_perimeter, speed)
     ui.label(f"The time for your satellite to complete the orbit is {result['time']} seconds")
-    ui.link('Back to Satellites', '/satelites')
+    ui.link('Back to Satellites', '/satellites')
     ui.link('Back to home', '/')
-@ui.page('/fuel_efficency')
-def fuel_efficency_page():
+@ui.page('/fuel_efficiency')
+def fuel_efficiency_page():
     ui.colors(primary='#8B5CF6', accent='#C084FC')
     ui.label("What do you wish to calculate among:")
     ui.button("fuel", on_click=lambda: ui.navigate.to('/fuel'))
-    ui.button("fuel efficency", on_click=lambda: ui.navigate.to('/fuel_efficency_calculation'))
+    ui.button("fuel efficiency", on_click=lambda: ui.navigate.to('/fuel_efficiency_calculation'))
     ui.button("distance", on_click=lambda: ui.navigate.to('/distance_calculation'))
     ui.link('Back to home', '/')
 @ui.page('/fuel')
 def fuel_page():
     ui.colors(primary='#8B5CF6', accent='#C084FC')
     distance = ui.number("Distance (in meters)", value=1, min=1, step=1)
-    fuel_efficency = ui.number("Fuel efficency (in meters per liter)", value=1, min=1, step=1)
-    ui.button("Calculate", on_click=lambda: calculate_and_display_fuel(distance.value, fuel_efficency.value))
-def calculate_and_display_fuel(distance, fuel_efficency):
-    result = fuel_calculation(distance, fuel_efficency)
+    fuel_efficiency = ui.number("Fuel efficiency (in meters per liter)", value=1, min=1, step=1)
+    ui.button("Calculate", on_click=lambda: calculate_and_display_fuel(distance.value, fuel_efficiency.value))
+def calculate_and_display_fuel(distance, fuel_efficiency):
+    result = fuel_calculation(distance, fuel_efficiency)
     ui.label(f"The amount of fuel required is {result['fuel']} liters")
-    ui.link('Back to Fuel Efficency', '/fuel_efficency')
+    ui.link('Back to Fuel efficiency', '/fuel_efficiency')
     ui.link('Back to home', '/')
-@ui.page('/fuel_efficency_calculation')
-def fuel_efficency_calculation_page():
+@ui.page('/fuel_efficiency_calculation')
+def fuel_efficiency_calculation_page():
     ui.colors(primary='#8B5CF6', accent='#C084FC')
     distance = ui.number("Distance (in meters)", value=1, min=1, step=1)
     fuel = ui.number("Fuel (in liters)", value=1, min=1, step=1)
-    ui.button("Calculate", on_click=lambda: calculate_and_display_fuel_efficency(distance.value, fuel.value))
-def calculate_and_display_fuel_efficency(distance, fuel):
-    result = fuel_efficency_from_distance_and_fuel(distance, fuel)
-    ui.label(f"The fuel efficency is {result['fuel_efficency']} meters per liter")
-    ui.link('Back to Fuel Efficency', '/fuel_efficency')
+    ui.button("Calculate", on_click=lambda: calculate_and_display_fuel_efficiency(distance.value, fuel.value))
+def calculate_and_display_fuel_efficiency(distance, fuel):
+    result = fuel_efficiency_from_distance_and_fuel(distance, fuel)
+    ui.label(f"The fuel efficiency is {result['fuel_efficiency']} meters per liter")
+    ui.link('Back to Fuel efficiency', '/fuel_efficiency')
     ui.link('Back to home', '/')
 @ui.page('/distance_calculation')
 def distance_calculation_page():
     ui.colors(primary='#8B5CF6', accent='#C084FC')
     fuel = ui.number("Fuel (in liters)", value=1, min=1, step=1)
-    fuel_efficency = ui.number("Fuel efficency (in meters per liter)", value=1, min=1, step=1)
-    ui.button("Calculate", on_click=lambda: calculate_and_display_distance(fuel.value, fuel_efficency.value))
-def calculate_and_display_distance(fuel, fuel_efficency):
-    result = distance_from_fuel_and_fuel_efficency(fuel, fuel_efficency)
+    fuel_efficiency = ui.number("Fuel efficiency (in meters per liter)", value=1, min=1, step=1)
+    ui.button("Calculate", on_click=lambda: calculate_and_display_distance(fuel.value, fuel_efficiency.value))
+def calculate_and_display_distance(fuel, fuel_efficiency):
+    result = distance_from_fuel_and_fuel_efficiency(fuel, fuel_efficiency)
     ui.label(f"The distance that can be traveled is {result['distance']} meters")
-    ui.link('Back to Fuel Efficency', '/fuel_efficency')
+    ui.link('Back to Fuel efficiency', '/fuel_efficiency')
     ui.link('Back to home', '/')
 @ui.page('/rocket_stuff')
 def rocket_stuff_page():
@@ -215,7 +215,7 @@ def rocket_stuff_page():
 @ui.page('/fall_time')
 def fall_time_page():
     ui.colors(primary='#8B5CF6', accent='#C084FC')
-    ui.label("Do you want to inlude air resistance in the calculations?")
+    ui.label("Do you want to include air resistance in the calculations?")
     ui.button("Yes", on_click=lambda: ui.navigate.to('/rocket_fall_time_adv'))
     ui.button("No", on_click=lambda: ui.navigate.to('/fall_time_basic'))
 @ui.page('/fall_time_basic')
@@ -242,7 +242,7 @@ def rocket_fall_time_page():
     mass=ui.number("mass of the rocket? (kg)", value=100, min=0.1, step=10)
     gravity=ui.number("gravity? (N/kg)", value=9.81, min=0.1, step=0.1)
     time_step=ui.number("time step? (seconds)", value=0.1, step=0.01)
-    ui.label("note, the smaller the time step, the more accurate the simulation. The longer the time step the sooner the simulation will be done note: please make sure the 1/time step is not reccuring")
+    ui.label("note, the smaller the time step, the more accurate the simulation. The longer the time step the sooner the simulation will be done note: please make sure the 1/time step is not recurring")
     scale_height=ui.number("scale height of the atmosphere (m)", value=8500, min=0.1, step=100)
     ui.label("note, the scale height is the height at which the density of the atmosphere decreases by a factor of e (approximately 2.71828). The scale height is used to model the decrease in air density with altitude.")
     ui.button("Calculate", on_click=lambda: calculate_2(height.value, cross_sectional_area.value, drag_coefficient.value, phi.value, mass.value, gravity.value, time_step.value, scale_height.value))
@@ -257,7 +257,7 @@ def rocket_maximum_height_page():
     ui.colors(primary='#8B5CF6', accent='#C084FC')
     gravity=ui.number("gravity (N/Kg)", value=9.81, min=0.1, step=0.1)
     time_step=ui.number("time step? (seconds)", value=0.1, step=0.01)
-    ui.label("note, the smaller the time step, the more accurate the simulation. The longer the time step the sooner the simulation will be done note: please make sure the 1/time step is not reccuring and also remember that an extremly small time step will take ages to calculate")
+    ui.label("note, the smaller the time step, the more accurate the simulation. The longer the time step the sooner the simulation will be done note: please make sure the 1/time step is not recurring and also remember that an extremely small time step will take ages to calculate")
     fuel=ui.number("fuel of the rocket? (kg)", value=1000, min=0.1, step=100)
     burn_rate=ui.number("burn rate? (kg/s)", value=10, min=0.1, step=1)
     thrust=ui.number("thrust of the rocket? (N)", value=10792, min=0.1, step=100)
@@ -349,7 +349,7 @@ def derivative_page():
     ui.colors(primary='#8B5CF6', accent='#C084FC')
     function=ui.input("What is the function?", value="x^2")
     ui.label("Note: use * instead of leaving the space between x and multiplier ")
-    ui.button("Calcualte", on_click=lambda: calculate_derivative(function.value))
+    ui.button("Calculate", on_click=lambda: calculate_derivative(function.value))
 def calculate_derivative(function):
     x=sp.symbols('x')
     ans=sp.diff(function)
@@ -397,11 +397,47 @@ def info_page():
     ui.label("This calculator is made for educational purposes and is not intended for professional use.")
     ui.label("Note: All the variable boxes about the celestial bodies are initially based on earth.")
     ui.label("Updates:")
-    ui.label("Version 1.0.0 (November 2026): Initial release with 16 calculations and a basic UI.")
+    ui.label("Version 1.0.0 (November 2026 / 16 nov): Initial release with 16 calculations and a basic UI.")
+    ui.label("Version 1.0.1 (November 2026 / 30 nov): added sitemap.xml")
+    ui.label("Version 1.0.2 (December 2026 / 2 dec): Added the link to the youtube channel of creator")
+    ui.label("")
+    ui.link("Visit my youtube channel", "https://www.youtube.com/@mrastrokalc", new_tab=True)
     ui.link('Back to home', '/')
+@app.get('/sitemap.xml')
+def sitemap():
+    return PlainTextResponse(
+        """<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://astrokalc.com/</loc></url>
+  <url><loc>https://astrokalc.com/satellites</loc></url>
+  <url><loc>https://astrokalc.com/satellite-height</loc></url>
+  <url><loc>https://astrokalc.com/satellite-orbit-perimeter</loc></url>
+  <url><loc>https://astrokalc.com/satellite-speed</loc></url>
+  <url><loc>https://astrokalc.com/satellite-time</loc></url>
+  <url><loc>https://astrokalc.com/fuel_efficiency</loc></url>
+  <url><loc>https://astrokalc.com/fuel</loc></url>
+  <url><loc>https://astrokalc.com/fuel_efficiency_calculation</loc></url>
+  <url><loc>https://astrokalc.com/distance_calculation</loc></url>
+  <url><loc>https://astrokalc.com/rocket_stuff</loc></url>
+  <url><loc>https://astrokalc.com/fall_time</loc></url>
+  <url><loc>https://astrokalc.com/fall_time_basic</loc></url>
+  <url><loc>https://astrokalc.com/rocket_fall_time_adv</loc></url>
+  <url><loc>https://astrokalc.com/rocket_maximum_height</loc></url>
+  <url><loc>https://astrokalc.com/ideal_rocket_equation</loc></url>
+  <url><loc>https://astrokalc.com/escape_velocity</loc></url>
+  <url><loc>https://astrokalc.com/delta_mass</loc></url>
+  <url><loc>https://astrokalc.com/terminal_velocity</loc></url>
+  <url><loc>https://astrokalc.com/basic_calculus</loc></url>
+  <url><loc>https://astrokalc.com/derivatives</loc></url>
+  <url><loc>https://astrokalc.com/indefinite_integrals</loc></url>
+  <url><loc>https://astrokalc.com/definite_integrals</loc></url>
+  <url><loc>https://astrokalc.com/info</loc></url>
+</urlset>""",
+        media_type="application/xml",
+    )
 @app.get('/health')
 def health_check():
-    return PlainTextResponse('ok') 
+    return PlainTextResponse('ok')
 ui.run(host='0.0.0.0', port=int(os.environ.get('PORT', 10000)),
        title='Astrokalc',
        dark=True,
